@@ -1,6 +1,6 @@
 # User Interface
 
-InputBridge uses a single-window layout with a **sidebar navigation** on the left and a **content area** on the right. The sidebar contains seven sections. Click any icon or label to switch sections.
+InputBridge uses a single-window layout with a **sidebar navigation** on the left and a **content area** on the right. The sidebar contains eight sections. Click any icon or label to switch sections.
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -11,6 +11,7 @@ InputBridge uses a single-window layout with a **sidebar navigation** on the lef
 │  📄 Protocols │                                         │
 │  ⚙  Settings  │                                         │
 │  ℹ  About     │                                         │
+│  🐛 Debug Log │                                         │
 └─────────────────────────────────────────────────────────┘
 ```
 
@@ -22,14 +23,26 @@ The **Devices** section lists every physical controller SDL3 has detected. Devic
 
 ### Device Panel
 
-Each device entry expands to show:
+Each device entry expands to show tabs depending on its capabilities:
 
-| Tab | Contents |
-|---|---|
-| **Info** | Axis count, button count, battery level, SDL instance ID |
-| **Haptic Test** | Manual test controls for rumble, constant force, periodic effects, and condition effects |
-| **RPM LEDs** *(steering wheels)* | Drive the LED rev counter bar (0–100%) on Fanatec, Logitech, and Thrustmaster wheels |
-| **Simulate Inputs** | Slider and button controls to drive the device's axes and buttons without touching physical hardware |
+| Tab | Contents | Shown for |
+|---|---|---|
+| **Raw Inputs** | Live axis and button state | All devices |
+| **Haptic Test** | Manual test controls for rumble, constant force, periodic effects, and condition effects | Gamepads, flight sticks, steering wheels |
+| **Sensors** | Live gyroscope, accelerometer, touchpad surface, and capacitive-touch indicators with bar graphs | Devices with any sensor capability (DualSense, Steam Controller, Joy-Con) |
+| **RPM LEDs** | Drive the LED rev counter bar (0–100%) on Fanatec, Logitech, and Thrustmaster wheels | Steering wheels with RPM LEDs |
+| **Simulate Inputs** | Slider and button controls to drive the device's axes and buttons without touching physical hardware | All devices |
+
+#### Sensors Tab
+
+The **Sensors** tab appears automatically for any device that has at least one of: a gyroscope, an accelerometer, or a touchpad. It shows:
+
+- **Gyroscope** — X/Y/Z rates (rad/s normalised to −1…1) with horizontal bar graphs
+- **Accelerometer** — X/Y/Z axes (m/s² normalised to −1…1)
+- **Split L/R sensors** (Joy-Con pairs, Steam Controller) — displayed as separate Gyro L/R and Accel L/R groups when the device exposes independent sensors
+- **Touchpad** — 2D surface visualiser showing up to two finger positions and pressure bars; auto-centres to (0, 0) when no finger is detected
+- **CapSense** — pill-shaped lit/unlit indicators for capacitive-touch inputs (left stick, right stick, left grip, right grip on Steam Controller)
+- **Manual Reset** — button to zero-calibrate all gyro and accelerometer values
 
 ### Virtual Devices
 
@@ -51,7 +64,7 @@ Each device has a **Device Visibility** toggle. Enabling it prevents any other p
 
 ## Input
 
-The **Input** section is where you map physical controller axes and buttons to protocol output fields. It also hosts the mapping profile manager and the OSC/WebSocket server configuration for the active profile.
+The **Input** section is where you map physical controller axes, buttons, and sensors to protocol output fields. It also hosts the mapping profile manager and the OSC/WebSocket server configuration for the active profile.
 
 ### Profile Bar
 
@@ -62,7 +75,7 @@ The top of the Input section shows the currently active profile. Use the dropdow
 - **Rename** — rename the current profile
 - **Delete** — permanently remove the profile and its saved file
 
-Profiles are saved as JSON files in a `mappings/` folder next to the executable. The last-used profile is restored automatically on launch.
+Profiles are saved as JSON files in a `mappings/` folder (on Linux, in the XDG config directory). The last-used profile is restored automatically on launch.
 
 ### Protocol Selection
 
@@ -77,17 +90,17 @@ For each enabled **analog** field in the selected output protocol, a row appears
 
 | Column | Description |
 |---|---|
-| **Field** | The protocol field label (e.g. Steering / Yaw) |
-| **Source** | The currently assigned device axis, or `None` |
+| **Field** | The protocol field label (e.g. Steering / Yaw, Gyro X) |
+| **Source** | The currently assigned device axis or sensor channel, or `None` |
 | **Invert** | Checkbox to negate the axis value |
 | **Deadzone** | Float threshold below which the axis reads as zero |
 | **Range** | Output range: −1…1, 0…1, or −1…0 |
 
-Click the **Source** cell and move a physical axis to assign it. InputBridge detects the axis with the largest deviation from its resting value.
+Click the **Source** cell and move a physical axis or sensor to assign it. For sensor fields (gyro, accel, touchpad, battery), InputBridge detects the channel with the largest change from its baseline value at listen-start.
 
 ### Button Mapping
 
-**Button → Analog** mappings let a button drive an analog field to a fixed value when held. This is useful for, for example, mapping a gear-up button to send a value of `1.0` on a `btn_gear_up` field.
+**Button → Analog** mappings let a button drive an analog field to a fixed value when held.
 
 **Button → Digital** mappings drive boolean fields. Four modes are available:
 
@@ -101,6 +114,10 @@ Click the **Source** cell and move a physical axis to assign it. InputBridge det
 ### Output Preview
 
 A live text readout at the bottom of the Input section shows every currently-mapped field alongside its current value and OSC path. Only fields that have a device input assigned are shown — unmapped fields are excluded from both the preview and the actual network output.
+
+### UI Control Toggle
+
+A control toggle at the top of the Input section lets you switch the displayed mapping categories between **Keyboard & Gamepad**, **Wheel**, and **Joystick** to reduce visual noise when working with a specific device type.
 
 ---
 
@@ -181,10 +198,24 @@ The **Settings** section controls application-wide preferences.
 
 ### Themes
 
-Four built-in themes are included: **VRChat**, **Resonite**, **Cyberpunk 2077**, and **Cyberpunk NetTech**. Additional themes can be placed as `.json` files in a `themes/` folder next to the executable and will appear in the dropdown automatically.
+Four built-in themes are included: **VRChat**, **Resonite**, **Cyberpunk 2077**, and **Cyberpunk NetTech**. Additional themes can be placed as `.json` files in a `themes/` folder and will appear in the dropdown automatically.
 
 ---
 
 ## About
 
 The **About** section shows the application version, build information, and links to the project repository and documentation.
+
+---
+
+## Debug Log
+
+The **Debug Log** section (new in 0.9.0) provides a live, scrollable view of SDL's internal log output, captured via the AppLog sink. It is useful for diagnosing device connection issues, sensor activation problems, and general application behaviour.
+
+| Control | Description |
+|---|---|
+| **Level filter** | Minimum log level to display: Verbose, Debug, Info, Warn, Error, or Critical |
+| **Clear** | Remove all current entries from the view |
+| **Auto-scroll** | Automatically scrolls to the newest entry when new lines arrive |
+
+All `SDL_Log*()` calls throughout InputBridge are captured here automatically.

@@ -10,7 +10,7 @@ InputBridge is a cross-platform input device bridge that reads joystick, gamepad
 |------|-------------|
 | [Quick Start Guide](Quick-Start-Guide) | Get up and running in minutes |
 | [User Interface](User-Interface) | Overview of every panel and section |
-| [Input Mapping](Input-Mapping) | Profiles, axis mapping, button mapping |
+| [Input Mapping](Input-Mapping) | Profiles, axis mapping, button mapping, sensor mapping |
 | [Protocol System](Protocol-System) | Creating and managing output/input protocols |
 | [Network Servers](Network-Servers) | OSC and WebSocket server configuration |
 | [OSC Reference](OSC-Reference) | All OSC paths, argument types, and examples |
@@ -24,14 +24,16 @@ InputBridge is a cross-platform input device bridge that reads joystick, gamepad
 
 ### Supported Devices
 
-| Device Type | Haptic Features |
-|---|---|
-| Generic Gamepad | Rumble (low / high frequency motors) |
-| Xbox One / Series X\|S | Rumble + independent impulse trigger motors |
-| Sony DualSense (PS5) | 7 adaptive trigger effect types, rumble, LED control — USB & Bluetooth |
-| Steering Wheel | Constant force, periodic effects, condition effects (Spring / Damper / Inertia / Friction) |
-| Flight Stick / Throttle | Constant force, periodic, condition effects applied on both pitch and roll axes |
-| Wiimote | Button and axis visualisation |
+| Device Type | Input Features | Haptic Features |
+|---|---|---|
+| Generic Gamepad | Axes, buttons, gyro, accelerometer, touchpad | Rumble (low / high frequency motors) |
+| Steam Controller (V1 & V2) | Axes, buttons, dual touchpads, gyro, accelerometer, capacitive grip/stick sensors | Touchpad haptics (raw HID), rumble |
+| Nintendo Joy-Con (L/R pair) | Axes, buttons, independent L & R gyro and accelerometer | — |
+| Sony DualSense (PS5) | Axes, buttons, touchpad (2-finger), gyro, accelerometer | 7 adaptive trigger effect types, rumble, LED control — USB & Bluetooth |
+| Xbox One / Series X\|S | Axes, buttons | Rumble + independent impulse trigger motors |
+| Steering Wheel | Axes, buttons | Constant force, periodic effects, condition effects (Spring / Damper / Inertia / Friction) |
+| Flight Stick / Throttle | Axes, buttons | Constant force, periodic, condition effects applied on both pitch and roll axes |
+| Wiimote | Button and axis visualisation | — |
 
 ### Transport Protocols
 
@@ -40,12 +42,15 @@ InputBridge is a cross-platform input device bridge that reads joystick, gamepad
 
 ### Key Features
 
+- **Gyro, Accelerometer & Touchpad Mapping** — gyroscope rates, accelerometer values, touchpad position/pressure, and capacitive-touch inputs are fully mappable output fields, just like regular axes. Split L/R sensors on Joy-Con and Steam Controller are independently addressable.
+- **Battery Level Output** — device battery percentage and charging state are available as mappable analog/digital sources, including separate Left Joy-Con battery for split pairs.
 - **Fully configurable Protocol System** — define exactly which fields to send, with custom OSC paths and WebSocket keys, via the built-in Protocol Editor.
 - **Per-profile Input Mapping** — save multiple named profiles, each with independent axis and button mappings, server settings, and protocol selections.
 - **Device Visibility** — hide a physical controller from all other applications while InputBridge continues to read it (HidHide on Windows, evdev grab on Linux, IOKit on macOS).
 - **Virtual Devices** — create simulated joysticks to test protocols without real hardware.
 - **Undo / Redo** — 50-step undo history for all protocol editing operations.
 - **Backup Manager** — automatic timestamped backups before every destructive operation.
+- **Debug Log** — built-in SDL log viewer with level filtering and auto-scroll, accessible from the sidebar.
 - **Built-in themes** — VRChat, Resonite, Cyberpunk 2077, and custom JSON themes.
 
 ---
@@ -58,10 +63,12 @@ Physical Controller
         ▼
   DeviceManager (SDL3)
         │
+        ├── SensorReader (gyro / accel / touch / CapSense)
+        │
         ▼
   InputMapper ──── MappingProfile
         │                │
-        │           axis / button mappings
+        │           axis / button / sensor mappings
         ▼
   Protocol Field Values
         │
@@ -80,4 +87,4 @@ Remote App  Remote App
   OutputMapper → HapticDevice
 ```
 
-Data flows **down**: physical inputs are read by SDL3, mapped to protocol fields, and broadcast over the configured servers. Haptic commands flow **up**: incoming OSC or WebSocket messages are parsed and dispatched to the appropriate haptic device.
+Data flows **down**: physical inputs (including motion sensors and touchpads) are read by SDL3 and the SensorReader, mapped to protocol fields, and broadcast over the configured servers. Haptic commands flow **up**: incoming OSC or WebSocket messages are parsed and dispatched to the appropriate haptic device.

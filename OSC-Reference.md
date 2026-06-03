@@ -4,7 +4,7 @@ InputBridge's OSC server operates on two UDP ports simultaneously:
 
 | Direction | Default Port | Purpose |
 |---|---|---|
-| **Outgoing** (send) | `9066` | Controller axis and button data sent to remote applications |
+| **Outgoing** (send) | `9066` | Controller axis, button, and sensor data sent to remote applications |
 | **Incoming** (receive) | `9068` | Haptic commands received from remote applications |
 
 All type tags use liblo notation: `i` = int32, `f` = float32. For duration arguments, send `-1` to play indefinitely (`SDL_HAPTIC_INFINITY`).
@@ -37,6 +37,51 @@ The paths and values depend on the **Output Protocol** selected in the OSC Serve
 | `/wheel/buttons/3` | `i` | Button group 3 (buttons 96–127) |
 
 > When a Protocol Definition is active, each enabled field is sent on its configured OSC path rather than the defaults above.
+
+### Sensor Output Paths (Protocol Fields)
+
+When a protocol includes sensor fields, they are sent on the paths configured in the protocol definition. The built-in default paths are:
+
+#### Gyroscope
+
+| Field ID | Default OSC Path | Type | Description |
+|---|---|---|---|
+| `sensor_gyro_x` | `/sensor/gyro/x` | `f` | Main gyro pitch rate (−1…1) |
+| `sensor_gyro_y` | `/sensor/gyro/y` | `f` | Main gyro yaw rate (−1…1) |
+| `sensor_gyro_z` | `/sensor/gyro/z` | `f` | Main gyro roll rate (−1…1) |
+
+#### Accelerometer
+
+| Field ID | Default OSC Path | Type | Description |
+|---|---|---|---|
+| `sensor_accel_x` | `/sensor/accel/x` | `f` | Lateral acceleration (−1…1) |
+| `sensor_accel_y` | `/sensor/accel/y` | `f` | Vertical acceleration (−1…1) |
+| `sensor_accel_z` | `/sensor/accel/z` | `f` | Fore/aft acceleration (−1…1) |
+
+#### Touchpad
+
+| Field ID | Default OSC Path | Type | Description |
+|---|---|---|---|
+| `sensor_touch_x` | `/sensor/touch/x` | `f` | Primary finger X, centered (−1…1; 0 = no finger) |
+| `sensor_touch_y` | `/sensor/touch/y` | `f` | Primary finger Y, centered (−1…1; 0 = no finger) |
+| `sensor_touch_p` | `/sensor/touch/pressure` | `f` | Primary finger pressure (0…1) |
+| `sensor_touch2_x` | `/sensor/touch2/x` | `f` | Second finger X (or Steam left pad) |
+| `sensor_touch2_y` | `/sensor/touch2/y` | `f` | Second finger Y |
+| `sensor_touch2_p` | `/sensor/touch2/pressure` | `f` | Second finger pressure |
+| `sensor_touch_active` | `/sensor/touch/active` | `i` | 1 when any finger is detected, 0 otherwise |
+
+#### Battery
+
+Battery fields are mappable protocol output fields (not automatically broadcast). Add them to your protocol definition to stream them.
+
+| Field ID | Default OSC Path | Type | Description |
+|---|---|---|---|
+| `sensor_battery_level` | `/device/<n>/battery/level` | `i` | Charge percentage (0–100) |
+| `sensor_battery_charging` | `/device/<n>/battery/charging` | `i` | 1 if charging/charged, 0 otherwise |
+| `sensor_battery_level_l` | `/device/<n>/battery/level_l` | `i` | Left Joy-Con charge % (paired Joy-Con only) |
+| `sensor_battery_charging_l` | `/device/<n>/battery/charging_l` | `i` | Left Joy-Con charging state |
+
+> `<n>` is the device index in the connected device list (0-based).
 
 ---
 
