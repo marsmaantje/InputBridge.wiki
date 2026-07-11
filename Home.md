@@ -29,11 +29,10 @@ InputBridge is a cross-platform input device bridge that reads joystick, gamepad
 | Generic Gamepad | Axes, buttons, gyro, accelerometer, touchpad | Rumble (low / high frequency motors) |
 | Steam Controller (V1 & V2) | Axes, buttons, dual touchpads, gyro, accelerometer, capacitive grip/stick sensors | Touchpad haptics (raw HID), rumble |
 | Nintendo Joy-Con (L/R pair) | Axes, buttons, independent L & R gyro and accelerometer | — |
-| Sony DualSense (PS5) | Axes, buttons, touchpad (2-finger), gyro, accelerometer | 7 adaptive trigger effect types, rumble, LED control — USB & Bluetooth |
+| Sony DualSense (PS5) | Axes, buttons, touchpad (2-finger), gyro, accelerometer | 10 adaptive trigger effect types, rumble, LED control — USB & Bluetooth |
 | Xbox One / Series X\|S | Axes, buttons | Rumble + independent impulse trigger motors |
 | Steering Wheel | Axes, buttons | Constant force, periodic effects, condition effects (Spring / Damper / Inertia / Friction) |
 | Flight Stick / Throttle | Axes, buttons | Constant force, periodic, condition effects applied on both pitch and roll axes |
-| Wiimote | Button and axis visualisation | — |
 
 ### Transport Protocols
 

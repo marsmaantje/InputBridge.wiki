@@ -30,7 +30,6 @@ Each device entry expands to show tabs depending on its capabilities:
 | **Raw Inputs** | Live axis and button state | All devices |
 | **Haptic Test** | Manual test controls for rumble, constant force, periodic effects, and condition effects | Gamepads, flight sticks, steering wheels |
 | **Sensors** | Live gyroscope, accelerometer, touchpad surface, and capacitive-touch indicators with bar graphs | Devices with any sensor capability (DualSense, Steam Controller, Joy-Con) |
-| **RPM LEDs** | Drive the LED rev counter bar (0–100%) on Fanatec, Logitech, and Thrustmaster wheels | Steering wheels with RPM LEDs |
 | **Simulate Inputs** | Slider and button controls to drive the device's axes and buttons without touching physical hardware | All devices |
 
 #### Sensors Tab

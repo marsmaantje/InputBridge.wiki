@@ -92,9 +92,71 @@ Controls the Sony DualSense PS5 adaptive trigger mechanisms.
 | `"feedback"` | `position` (0–9), `strength` (0–8) | Resistance from a position along the trigger |
 | `"weapon"` | `start_position` (2–7), `end_position` (start+1–8), `strength` (0–8) | Click/snap at a specific point |
 | `"vibration"` | `position` (0–9), `amplitude` (0–8), `frequency` (0–255) | Vibration at a position |
+| `"slope_feedback"` | `position` as start_position (0–8), `end_position` (0–9), `strength` as start_strength (1–8), `amplitude` as end_strength (1–8) | Resistance ramping linearly between two positions |
+| `"multi_position_feedback"` | `strengths`: array of 10 ints (0–8), one per trigger position | Independent resistance strength at every position |
+| `"multi_position_vibration"` | `frequency` (0–255), `amplitudes`: array of 10 ints (0–8), one per trigger position | Independent vibration amplitude at every position, shared frequency |
 | `"bow"` | `start_position`, `end_position`, `strength`, `snap_force` | Bow/tension effect |
 | `"galloping"` | `start_position`, `end_position`, `first_foot`, `second_foot`, `frequency` | Galloping rhythm |
 | `"machine"` | `start_position`, `end_position`, `amplitude_a`, `amplitude_b`, `frequency`, `period` | Machine/motor vibration |
+
+`multi_position_feedback` and `multi_position_vibration` take a JSON array rather than named scalar fields, since each covers all 10 trigger positions at once:
+
+```json
+{
+  "device": 1,
+  "type": "gamepad",
+  "effect": "dualsense_trigger",
+  "params": {
+    "trigger":      "right",
+    "effect_type":  "multi_position_vibration",
+    "frequency":    50,
+    "amplitudes":   [0, 0, 0, 0, 5, 0, 0, 0, 0, 0]
+  }
+}
+```
+
+`slope_feedback` reuses the same `position`/`strength`/`end_position`/`amplitude` fields as the other scalar effects, just interpreted as start/end pairs:
+
+```json
+{
+  "device": 1,
+  "type": "gamepad",
+  "effect": "dualsense_trigger",
+  "params": {
+    "trigger":       "left",
+    "effect_type":   "slope_feedback",
+    "position":      0,
+    "end_position":  8,
+    "strength":      1,
+    "amplitude":     8
+  }
+}
+```
+
+---
+
+### Xbox Impulse Trigger
+
+Controls the Xbox controller's per-trigger impulse (vibration) motors.
+
+```json
+{
+  "device": 1,
+  "type": "gamepad",
+  "effect": "xbox_trigger",
+  "params": {
+    "left_intensity":  80,
+    "right_intensity": 40,
+    "duration_ms":     150
+  }
+}
+```
+
+| Parameter | Type | Range | Description |
+|---|---|---|---|
+| `left_intensity` | int | 0–255 | Left trigger motor intensity |
+| `right_intensity` | int | 0–255 | Right trigger motor intensity |
+| `duration_ms` | int | > 0 | Duration in milliseconds |
 
 ---
 
@@ -211,25 +273,6 @@ Sets the global haptic output gain for a device (0–100%).
 }
 ```
 
----
-
-## RPM LED Bar
-
-Sets the RPM LED strip on connected steering wheels that support it (Fanatec, Logitech, Thrustmaster).
-
-```json
-{
-  "type":   "wheel",
-  "effect": "led_rpm",
-  "params": {
-    "value": 0.75
-  }
-}
-```
-
-`value` is a normalised 0.0–1.0 float representing the fraction of the LED bar to illuminate.
-
-> This message uses the MarsmaantjeNew protocol variant. Ensure your WebSocket server has that protocol selected.
 
 ---
 

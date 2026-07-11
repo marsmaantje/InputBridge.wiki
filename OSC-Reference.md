@@ -235,7 +235,7 @@ Some OSC hosts — notably **Resonite** — allow only one message per frame to 
 
 ## DualSense Adaptive Triggers
 
-Controls the Sony DualSense (PS5) adaptive trigger mechanisms. All paths begin with `/inputbridge/haptics/dualsense/trigger/{side}/` where `{side}` is `left` or `right`.
+Controls the Sony DualSense (PS5) adaptive trigger mechanisms. All paths begin with `/haptic/dualsense/trigger/{side}/` where `{side}` is `left` or `right`.
 
 ### Feedback
 
@@ -243,11 +243,11 @@ Resistance starting at a given position along the trigger travel.
 
 | Path | Types | Arguments |
 |---|---|---|
-| `/inputbridge/haptics/dualsense/trigger/{side}/feedback` | `iii` | deviceId, position (0–9), strength (0–8) |
+| `/haptic/dualsense/trigger/{side}/feedback` | `iii` | deviceId, position (0–9), strength (0–8) |
 
 ```
 # Right trigger, resistance from position 4, strength 6
-/inputbridge/haptics/dualsense/trigger/right/feedback  i:1 i:4 i:6
+/haptic/dualsense/trigger/right/feedback  i:1 i:4 i:6
 ```
 
 ### Weapon
@@ -256,11 +256,11 @@ A click or snap effect simulating a weapon trigger.
 
 | Path | Types | Arguments |
 |---|---|---|
-| `/inputbridge/haptics/dualsense/trigger/{side}/weapon` | `iiii` | deviceId, start_position (2–7), end_position (start+1–8), strength (0–8) |
+| `/haptic/dualsense/trigger/{side}/weapon` | `iiii` | deviceId, start_position (2–7), end_position (0–8), strength (0–8) |
 
 ```
 # Left trigger weapon click between positions 3 and 7, strength 8
-/inputbridge/haptics/dualsense/trigger/left/weapon  i:1 i:3 i:7 i:8
+/haptic/dualsense/trigger/left/weapon  i:1 i:3 i:7 i:8
 ```
 
 ### Vibration
@@ -269,11 +269,86 @@ Vibration effect at a specific trigger position.
 
 | Path | Types | Arguments |
 |---|---|---|
-| `/inputbridge/haptics/dualsense/trigger/{side}/vibration` | `iiii` | deviceId, position (0–9), amplitude (0–8), frequency (0–255) |
+| `/haptic/dualsense/trigger/{side}/vibration` | `iiii` | deviceId, position (0–9), amplitude (0–8), frequency (0–255) |
 
 ```
 # Right trigger, position 2, amplitude 5, frequency 120 Hz
-/inputbridge/haptics/dualsense/trigger/right/vibration  i:1 i:2 i:5 i:120
+/haptic/dualsense/trigger/right/vibration  i:1 i:2 i:5 i:120
+```
+
+### Slope Feedback
+
+Resistance that ramps linearly between two positions, rather than switching on abruptly at one point like Feedback.
+
+| Path | Types | Arguments |
+|---|---|---|
+| `/haptic/dualsense/trigger/{side}/slope_feedback` | `iiiii` | deviceId, start_position (0–8), end_position (0–9), start_strength (1–8), end_strength (1–8) |
+
+```
+# Left trigger, resistance ramping from strength 1 at position 0 to strength 8 at position 8
+/haptic/dualsense/trigger/left/slope_feedback  i:1 i:0 i:8 i:1 i:8
+```
+
+### Multi-Position Feedback
+
+Independent resistance strength at every one of the 10 trigger positions.
+
+| Path | Types | Arguments |
+|---|---|---|
+| `/haptic/dualsense/trigger/{side}/multi_position_feedback` | `iiiiiiiiiii` | deviceId, strength_0 .. strength_9 (each 0–8) |
+
+```
+# Right trigger, resistance only at position 5 (strength 3), all other positions off
+/haptic/dualsense/trigger/right/multi_position_feedback  i:1 i:0 i:0 i:0 i:0 i:0 i:3 i:0 i:0 i:0 i:0
+```
+
+### Multi-Position Vibration
+
+Independent vibration amplitude at every one of the 10 trigger positions, sharing a single frequency.
+
+| Path | Types | Arguments |
+|---|---|---|
+| `/haptic/dualsense/trigger/{side}/multi_position_vibration` | `iiiiiiiiiiii` | deviceId, frequency (0–255), amplitude_0 .. amplitude_9 (each 0–8) |
+
+```
+# Left trigger, 50 Hz vibration at position 4 only (amplitude 5)
+/haptic/dualsense/trigger/left/multi_position_vibration  i:1 i:50 i:0 i:0 i:0 i:0 i:5 i:0 i:0 i:0 i:0 i:0
+```
+
+### Bow
+
+A bow-and-arrow style tension-and-release effect between two positions.
+
+| Path | Types | Arguments |
+|---|---|---|
+| `/haptic/dualsense/trigger/{side}/bow` | `iiiii` | deviceId, start_position (0–8), end_position (0–8), strength (0–8), snap_force (0–8) |
+
+```
+/haptic/dualsense/trigger/left/bow  i:1 i:0 i:8 i:5 i:8
+```
+
+### Galloping
+
+A rhythmic "galloping" pulse pattern between two positions.
+
+| Path | Types | Arguments |
+|---|---|---|
+| `/haptic/dualsense/trigger/{side}/galloping` | `iiiiii` | deviceId, start_position (0–9), end_position (0–9), first_foot (0–6), second_foot (0–7), frequency (0–255) |
+
+```
+/haptic/dualsense/trigger/right/galloping  i:1 i:0 i:9 i:2 i:7 i:3
+```
+
+### Machine
+
+A dual-amplitude motor/machine-style vibration between two positions.
+
+| Path | Types | Arguments |
+|---|---|---|
+| `/haptic/dualsense/trigger/{side}/machine` | `iiiiiii` | deviceId, start_position (0–9), end_position (0–9), amplitude_a (0–7), amplitude_b (0–7), frequency (0–255), period (0–2) |
+
+```
+/haptic/dualsense/trigger/left/machine  i:1 i:0 i:9 i:4 i:4 i:60 i:1
 ```
 
 ### Off
@@ -282,30 +357,31 @@ Disables all adaptive trigger effects on that side.
 
 | Path | Types | Arguments |
 |---|---|---|
-| `/inputbridge/haptics/dualsense/trigger/{side}/off` | `i` | deviceId |
+| `/haptic/dualsense/trigger/{side}/off` | `i` | deviceId |
 
 ```
-/inputbridge/haptics/dualsense/trigger/left/off  i:1
+/haptic/dualsense/trigger/left/off  i:1
 ```
 
 ---
 
-## RPM LED Bar
+## Xbox Impulse Trigger
 
-Sets the RPM LED strip brightness on connected steering wheels that have one (Fanatec, Logitech G-series with LEDs, Thrustmaster).
+Controls the Xbox controller's rumble-motor-based impulse (trigger vibration) motors, one per trigger.
 
 | Path | Types | Arguments |
 |---|---|---|
-| `/inputbridge/wheel/led_rpm` | `f` | rpm_percent (0.0–1.0) |
+| `/haptic/xbox/trigger` | `iiii` | deviceId, left_intensity (0–255), right_intensity (0–255), duration_ms |
 
 ```
-# Set LEDs to 75%
-/inputbridge/wheel/led_rpm  f:0.75
+# Left trigger motor at 80/255, right at 40/255, for 150ms
+/haptic/xbox/trigger  i:1 i:80 i:40 i:150
 ```
 
 ---
 
 ## Port Configuration
+
 
 Default ports can be changed in the **Network** section or are stored per mapping profile. If you change the ports while the server is running, restart it for the new ports to take effect.
 
