@@ -36,12 +36,12 @@ Each device entry expands to show tabs depending on its capabilities:
 
 The **Sensors** tab appears automatically for any device that has at least one of: a gyroscope, an accelerometer, or a touchpad. It shows:
 
-- **Gyroscope** — X/Y/Z rates (rad/s normalised to −1…1) with horizontal bar graphs
-- **Accelerometer** — X/Y/Z axes (m/s² normalised to −1…1)
-- **Split L/R sensors** (Joy-Con pairs, Steam Controller) — displayed as separate Gyro L/R and Accel L/R groups when the device exposes independent sensors
-- **Touchpad** — 2D surface visualiser showing up to two finger positions and pressure bars; auto-centres to (0, 0) when no finger is detected
-- **CapSense** — pill-shaped lit/unlit indicators for capacitive-touch inputs (left stick, right stick, left grip, right grip on Steam Controller)
-- **Manual Reset** — button to zero-calibrate all gyro and accelerometer values
+- **Gyroscope** - X/Y/Z rates (rad/s normalised to −1…1) with horizontal bar graphs
+- **Accelerometer** - X/Y/Z axes (m/s² normalised to −1…1)
+- **Split L/R sensors** (Joy-Con pairs, Steam Controller) - displayed as separate Gyro L/R and Accel L/R groups when the device exposes independent sensors
+- **Touchpad** - 2D surface visualiser showing up to two finger positions and pressure bars; auto-centres to (0, 0) when no finger is detected
+- **CapSense** - pill-shaped lit/unlit indicators for capacitive-touch inputs (left stick, right stick, left grip, right grip on Steam Controller)
+- **Manual Reset** - button to zero-calibrate all gyro and accelerometer values
 
 ### Virtual Devices
 
@@ -59,7 +59,27 @@ Virtual devices are useful for testing protocols and mappings without a physical
 
 Each device has a **Device Visibility** toggle. Enabling it prevents any other process from seeing input from that device. See [Device Visibility](Device-Visibility) for full details.
 
+### Wii Remote & Balance Board
+
+InputBridge talks to Wii Remotes, Wii Remote Plus units, and Wii Balance Boards directly over raw HID rather than relying on SDL's built-in Wii driver, which only exposes buttons, accelerometer, and rumble. This gives access to the IR camera, Nunchuk, Classic Controller (and Classic Controller Pro), and full Balance Board weight sensing.
+
+Pair the device the normal way your OS pairs Bluetooth devices first: hold the **1** and **2** buttons together (or the red sync button under the battery cover) to put the Wii Remote into discovery mode, then pair it like any other Bluetooth device. A dedicated in-app pairing flow exists in the codebase but isn't wired into the UI in this version, so OS-level pairing is the supported path for now.
+
+Once paired, a connected Wii Remote or Balance Board appears in the Devices section as its own entry, labelled **Wii Remote** or **Wii Balance Board**, with three tabs:
+
+| Tab | Contents |
+|---|---|
+| **Raw Inputs** | Live buttons, accelerometer, IR camera panel (basic/extended/full mode), and whichever extension (Nunchuk, Classic Controller, Balance Board) is currently attached |
+| **Haptic Test** | A **Rumble Strength** slider (the motor is on/off only in hardware; strength is approximated with software PWM) and a speaker test - pick 4-bit ADPCM or 8-bit PCM, set volume, and click **Test Speaker** to hear a beep. Not shown for Balance Boards, which have no haptic feedback |
+| **Settings** | **Player LED** (1-4) and **IR Camera Mode** (Basic X/Y only, Extended adds dot size, Full adds bounding box and intensity - Extended and Full both trade away Nunchuk/Classic Controller/Guitar data while active). Balance Boards get a **Tare / Zero** button instead, to remove a fixed offset from an uneven surface |
+
+Separately, each Wii Remote or Balance Board also shows up as a regular entry in the main device list, since that's the copy whose axes and buttons you actually map in the [Input](#input) section, same as any other controller. Its buttons, accelerometer, IR dot positions, extension axes, and (for Balance Boards) per-corner weight and center of gravity are all ordinary mappable axes and buttons, with a read-only **Wiimote** tab showing the current values for reference.
+
+> **Linux permissions:** if a Wii Remote or Balance Board doesn't show up or fails to open, InputBridge can fix the underlying hidraw permissions for you. Look for a **Fix permissions** prompt near the sidebar, or run it manually from **Settings** - it runs the bundled udev rules script through a polkit prompt, so no terminal is required.
+
 ---
+
+
 
 ## Input
 
@@ -69,10 +89,10 @@ The **Input** section is where you map physical controller axes, buttons, and se
 
 The top of the Input section shows the currently active profile. Use the dropdown to switch profiles. Buttons next to the dropdown allow:
 
-- **+ New** — create a new empty profile
-- **Duplicate** — copy the current profile under a new name
-- **Rename** — rename the current profile
-- **Delete** — permanently remove the profile and its saved file
+- **+ New** - create a new empty profile
+- **Duplicate** - copy the current profile under a new name
+- **Rename** - rename the current profile
+- **Delete** - permanently remove the profile and its saved file
 
 Profiles are saved as JSON files in a `mappings/` folder (on Linux, in the XDG config directory). The last-used profile is restored automatically on launch.
 
@@ -80,8 +100,8 @@ Profiles are saved as JSON files in a `mappings/` folder (on Linux, in the XDG c
 
 Each profile stores its own protocol selection. Two dropdowns appear at the top of the mapping content:
 
-- **Output Protocol** — the protocol definition used to determine which fields are available to map and how they are sent
-- **View** — toggle between the OSC and WebSocket perspective (affects which paths/keys are shown in the preview)
+- **Output Protocol** - the protocol definition used to determine which fields are available to map and how they are sent
+- **View** - toggle between the OSC and WebSocket perspective (affects which paths/keys are shown in the preview)
 
 ### Axis Mapping
 
@@ -112,7 +132,7 @@ Click the **Source** cell and move a physical axis or sensor to assign it. For s
 
 ### Output Preview
 
-A live text readout at the bottom of the Input section shows every currently-mapped field alongside its current value and OSC path. Only fields that have a device input assigned are shown — unmapped fields are excluded from both the preview and the actual network output.
+A live text readout at the bottom of the Input section shows every currently-mapped field alongside its current value and OSC path. Only fields that have a device input assigned are shown - unmapped fields are excluded from both the preview and the actual network output.
 
 ### UI Control Toggle
 
@@ -164,9 +184,9 @@ The log behaves identically to the OSC log, including red-tinted lines for unrec
 
 At the top of the Network section, the **Update Rate** panel shows:
 
-- **Messages/sec** — the current outgoing message rate
-- **Rate** — the target update rate in Hz (configurable in Settings)
-- **Dynamic Rate** — when enabled, messages are only sent when values change or every 500 ms (reduces bandwidth)
+- **Messages/sec** - the current outgoing message rate
+- **Rate** - the target update rate in Hz (configurable in Settings)
+- **Dynamic Rate** - when enabled, messages are only sent when values change or every 500 ms (reduces bandwidth)
 
 ---
 

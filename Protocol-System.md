@@ -36,7 +36,7 @@ Each protocol contains a list of **fields**. A field is a mapping from a logical
 
 Open the Protocol Editor by clicking **Protocols** in the sidebar.
 
-### Left Panel — Protocol List
+### Left Panel - Protocol List
 
 Shows all saved protocols. Each entry displays:
 - Transport badge: `[OSC]` or `[WS]`
@@ -45,9 +45,9 @@ Shows all saved protocols. Each entry displays:
 
 Right-click any entry for **Delete**, **Duplicate**, or **Export** options.
 
-The left panel is resizable — drag the divider between the list and the editor to adjust the split.
+The left panel is resizable - drag the divider between the list and the editor to adjust the split.
 
-### Right Panel — Protocol Editor
+### Right Panel - Protocol Editor
 
 Select a protocol from the list to edit it. The editor is divided into three areas:
 
@@ -68,8 +68,8 @@ Select a protocol from the list to edit it. The editor is divided into three are
 Below the settings, all available fields are shown grouped by category in collapsible tree nodes. Tick the checkbox next to a field to include it in this protocol.
 
 When a field is enabled, an indented input appears below it:
-- **OSC Path** — the OSC address string sent for this field (e.g. `/input/steering`)
-- **WS Key** — the WebSocket JSON key for this field (e.g. `steering`)
+- **OSC Path** - the OSC address string sent for this field (e.g. `/input/steering`)
+- **WS Key** - the WebSocket JSON key for this field (e.g. `steering`)
 
 Both default to the values from the field catalog but can be overridden per-protocol.
 
@@ -162,15 +162,15 @@ Custom fields can also be deleted or renamed directly from the Protocol Editor U
 | `axis_roll` | Roll |
 | `axis_collective` | Collective |
 
-### Digital — Vehicle
+### Digital - Vehicle
 
 `btn_gear_up`, `btn_gear_down`, `btn_neutral`, `btn_reverse`, `btn_gear_1` – `btn_gear_6`, `btn_drive_fwd`, `btn_drive_bwd`, `btn_drive_awd`, `btn_drive_4wd`, `btn_difflock_f`, `btn_difflock_b`
 
-### Digital — Lights
+### Digital - Lights
 
 `btn_lights`, `btn_beam`, `btn_parking`, `btn_fog`, `btn_turn_left`, `btn_turn_right`, `btn_hazard`
 
-### Digital — Other
+### Digital - Other
 
 `btn_horn`, `btn_cam_switch`, `btn_landing_gear`, `btn_boost`, `btn_jump`, `btn_weapon_main`, `btn_weapon_sec`, `btn_reload`
 
@@ -194,7 +194,7 @@ Custom fields can also be deleted or renamed directly from the Protocol Editor U
 
 A **Preset** is a saved list of field IDs. Applying a preset to a new protocol ticks all those fields at once without you needing to select them individually.
 
-- **Save as Preset** — saves the currently enabled fields of the selected protocol as a named preset.
+- **Save as Preset** - saves the currently enabled fields of the selected protocol as a named preset.
 - When creating a new protocol, the **Preset** dropdown lets you apply any saved preset immediately.
 - Presets are stored inside the `protocols/` folder.
 
@@ -204,7 +204,7 @@ A **Preset** is a saved list of field IDs. Applying a preset to a new protocol t
 
 A **Template** saves the full protocol configuration (name, transport, direction, and all field settings including custom OSC paths) as a reusable file.
 
-- **Save as Template** — saves the selected protocol to `protocols/templates/<name>.json`.
+- **Save as Template** - saves the selected protocol to `protocols/templates/<name>.json`.
 - Templates can be imported via **Import…** and will recreate the protocol in full.
 
 The `protocols/templates/` folder ships with two ready-made templates: **MPV OSC Car** and **MPV OSC Helicopter**.

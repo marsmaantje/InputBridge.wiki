@@ -22,9 +22,9 @@ All profiles are saved as JSON files in a `mappings/` folder (on Linux, in the X
 | Action | How |
 |---|---|
 | Create | Click **+ New** in the profile bar |
-| Duplicate | Click **Duplicate** — creates a copy you can rename |
+| Duplicate | Click **Duplicate** - creates a copy you can rename |
 | Rename | Click **Rename**, type the new name, press Enter |
-| Delete | Click **Delete** and confirm — removes the profile file |
+| Delete | Click **Delete** and confirm - removes the profile file |
 | Switch | Select from the dropdown |
 
 ---
@@ -35,7 +35,7 @@ Each profile stores the protocol it uses independently. The **Output Protocol** 
 
 Only fields that are **enabled** in the selected protocol appear in the mapping list.
 
-The **View** toggle (OSC / WebSocket) switches the preview between showing OSC paths and WebSocket keys — it does not affect what is sent.
+The **View** toggle (OSC / WebSocket) switches the preview between showing OSC paths and WebSocket keys - it does not affect what is sent.
 
 ---
 
@@ -62,7 +62,7 @@ If the wrong axis is detected, repeat the process while keeping other axes still
 Sensor fields (gyroscope, accelerometer, touchpad, battery) appear in the mapping table when the selected protocol includes fields from the **Sensors** categories. Assignment works the same way:
 
 1. Click the **Source** cell.
-2. Move the sensor — tilt the controller for gyro/accel, slide a finger on the touchpad, or vary battery state.
+2. Move the sensor - tilt the controller for gyro/accel, slide a finger on the touchpad, or vary battery state.
 3. InputBridge detects the channel with the largest deviation from its baseline.
 
 See [Sensor Fields](#sensor-fields) below for the full list of available sensor channels.
@@ -182,7 +182,7 @@ Active Definition: My Racing Setup
 
 **Only fields that have a device input assigned appear here.** Fields that exist in the protocol but have no axis or button mapped to them are excluded from both the preview and the actual network traffic.
 
-If no fields are mapped, the preview shows `(No mapped fields — assign device inputs on this page)`.
+If no fields are mapped, the preview shows `(No mapped fields - assign device inputs on this page)`.
 
 ---
 
@@ -199,7 +199,7 @@ Server settings are shown and editable in the **Input** section under the mappin
 
 ## Haptic Targets
 
-Each profile also stores a list of **Haptic Targets** — the mapping from protocol haptic fields to physical device IDs. This determines which device receives haptic commands that arrive via OSC or WebSocket. Haptic targets are managed in the **Output** section.
+Each profile also stores a list of **Haptic Targets** - the mapping from protocol haptic fields to physical device IDs. This determines which device receives haptic commands that arrive via OSC or WebSocket. Haptic targets are managed in the **Output** section.
 
 ---
 
@@ -213,4 +213,4 @@ Each profile also stores a list of **Haptic Targets** — the mapping from proto
 
 **Sensor noise / drift:** Use the **Deadzone** option on gyro/accel channels to suppress small idle sensor noise. A deadzone of 0.02–0.05 works well for most devices.
 
-**Joy-Con split vs. combined sensors:** When a Left and Right Joy-Con are paired into a single combined device, InputBridge exposes both the main (combined) sensors and the individual L/R sensor channels. The UI hides the combined sensor section when split L/R sensors are detected — use the Gyro L/R and Accel L/R channels instead for per-Joy-Con motion data.
+**Joy-Con split vs. combined sensors:** When a Left and Right Joy-Con are paired into a single combined device, InputBridge exposes both the main (combined) sensors and the individual L/R sensor channels. The UI hides the combined sensor section when split L/R sensors are detected - use the Gyro L/R and Accel L/R channels instead for per-Joy-Con motion data.

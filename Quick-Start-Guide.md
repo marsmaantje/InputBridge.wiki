@@ -1,29 +1,29 @@
 # Quick Start Guide
 
-This guide walks you through setting up InputBridge for the first time — from launching the application to streaming your controller's axes to another application over OSC or WebSocket.
+This guide walks you through setting up InputBridge for the first time - from launching the application to streaming your controller's axes to another application over OSC or WebSocket.
 
 **Time required:** about 10 minutes.
 
 ---
 
-## Step 1 — Download and Launch
+## Step 1 - Download and Launch
 
 Download the latest build for your platform from the [Releases](../../releases) page:
 
 | Platform | File |
 |---|---|
-| Windows | `InputBridge-Windows.zip` — extract and run `InputBridge.exe` |
-| Linux (AppImage) | `InputBridge-Ubuntu.AppImage` — `chmod +x` then run |
-| Linux (Flatpak) | `InputBridge-Ubuntu.flatpak` — install with `flatpak install` |
-| macOS | `InputBridge-macOS.zip` — extract and run `InputBridge` |
+| Windows | `InputBridge-Windows.zip` - extract and run `InputBridge.exe` |
+| Linux (AppImage) | `InputBridge-Ubuntu.AppImage` - `chmod +x` then run |
+| Linux (Flatpak) | `InputBridge-Ubuntu.flatpak` - install with `flatpak install` |
+| macOS | `InputBridge-macOS.zip` - extract and run `InputBridge` |
 
 No installer is needed. InputBridge is portable and stores all its data (profiles, protocols, preferences) in folders next to the executable.
 
-> **Windows users:** If you want to hide your controller from other applications, install [HidHide](https://github.com/nefarius/HidHide) before launching InputBridge. This is optional — everything else works without it.
+> **Windows users:** If you want to hide your controller from other applications, install [HidHide](https://github.com/nefarius/HidHide) before launching InputBridge. This is optional - everything else works without it.
 
 ---
 
-## Step 2 — Connect Your Controller
+## Step 2 - Connect Your Controller
 
 1. Plug in (or connect via Bluetooth) your gamepad, steering wheel, or flight stick **before or after** launching InputBridge.
 2. Click **Devices** in the left sidebar.
@@ -31,22 +31,24 @@ No installer is needed. InputBridge is portable and stores all its data (profile
 
 If nothing appears, check that SDL3 can see the device (try a tool like `jstest` on Linux or `joy.cpl` on Windows to confirm the OS detects it).
 
+> **Wii Remote or Balance Board:** these need to be paired over Bluetooth first and are handled a bit differently from other controllers. See [User Interface → Wii Remote & Balance Board](User-Interface#wii-remote--balance-board) for pairing steps and a Linux permissions note.
+
 ---
 
-## Step 3 — Choose a Protocol
+## Step 3 - Choose a Protocol
 
 A **Protocol** defines which data fields get sent and what OSC paths or WebSocket keys they use. You need at least one **Output** protocol before data will flow.
 
-### Option A — Use a Built-in Template (Fastest)
+### Option A - Use a Built-in Template (Fastest)
 
 1. Click **Protocols** in the left sidebar.
 2. Click **+ New Protocol**.
 3. Give it a name (e.g. `My Racing Setup`), set **Transport** to `OSC`, and **Direction** to `Output`.
 4. In the **Preset** dropdown, choose one if available, or leave it as `None` and click **Create**.
-5. In the editor panel on the right, tick the fields you want to send — for a steering wheel, that is typically **Steering / Yaw**, **Throttle**, and **Brake** under the **Analog Axes** category.
+5. In the editor panel on the right, tick the fields you want to send - for a steering wheel, that is typically **Steering / Yaw**, **Throttle**, and **Brake** under the **Analog Axes** category.
 6. The protocol is saved automatically.
 
-### Option B — Import a Template
+### Option B - Import a Template
 
 1. Click **Protocols → Import…**
 2. Navigate to the `protocols/templates/` folder next to the executable.
@@ -56,7 +58,7 @@ This creates a ready-made protocol with all common fields pre-configured for tha
 
 ---
 
-## Step 4 — Map Your Controller Axes
+## Step 4 - Map Your Controller Axes
 
 Now tell InputBridge which physical axis corresponds to each protocol field.
 
@@ -67,11 +69,11 @@ Now tell InputBridge which physical axis corresponds to each protocol field.
 5. For each field you enabled (Steering, Throttle, Brake, etc.) click the **...** button or the empty binding cell next to it and move the physical axis on your controller. InputBridge will detect the largest axis movement and assign it automatically.
 6. Repeat for any button mappings you want.
 
-> The **Output Preview** panel at the bottom of the Input page shows a live readout of every mapped value being sent. Only fields with a device assignment show up here — unmapped fields are silently skipped.
+> The **Output Preview** panel at the bottom of the Input page shows a live readout of every mapped value being sent. Only fields with a device assignment show up here - unmapped fields are silently skipped.
 
 ---
 
-## Step 5 — Start the OSC Server
+## Step 5 - Start the OSC Server
 
 1. Click **Network** in the left sidebar.
 2. Under **OSC Server**, confirm the **Send Host** (`127.0.0.1` for same-machine, or the IP of your target device), **Send Port** (`9066` default), and **Receive Port** (`9068` default).
@@ -84,15 +86,15 @@ The status indicator turns green and the log area shows `OSC server started. Sen
 
 ---
 
-## Step 6 — Verify Data is Flowing
+## Step 6 - Verify Data is Flowing
 
 Move your controller axes. In the Network log you will see `Recv:` lines as incoming OSC messages are echoed (if another application is sending back), or you can use a tool like [OSCDataMonitor](https://www.kasperkamperman.com/blog/processing-code/osc-datamonitor/) or [Protokol](https://hexler.net/protokol) on the receiving end to watch the outgoing messages arrive.
 
-Alternatively, stay on the **Input** page — the **Output Preview** panel updates in real time showing the current value of each mapped field alongside its OSC path.
+Alternatively, stay on the **Input** page - the **Output Preview** panel updates in real time showing the current value of each mapped field alongside its OSC path.
 
 ---
 
-## Step 7 (Optional) — Start the WebSocket Server
+## Step 7 (Optional) - Start the WebSocket Server
 
 If your target application uses WebSocket instead of OSC:
 
@@ -103,7 +105,7 @@ If your target application uses WebSocket instead of OSC:
 
 ---
 
-## Step 8 (Optional) — Save as Your Default Profile
+## Step 8 (Optional) - Save as Your Default Profile
 
 1. Go back to **Input**.
 2. Your profile is already auto-saved whenever you make changes.

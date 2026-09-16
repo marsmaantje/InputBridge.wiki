@@ -28,29 +28,31 @@ InputBridge is a cross-platform input device bridge that reads joystick, gamepad
 |---|---|---|
 | Generic Gamepad | Axes, buttons, gyro, accelerometer, touchpad | Rumble (low / high frequency motors) |
 | Steam Controller (V1 & V2) | Axes, buttons, dual touchpads, gyro, accelerometer, capacitive grip/stick sensors | Touchpad haptics (raw HID), rumble |
-| Nintendo Joy-Con (L/R pair) | Axes, buttons, independent L & R gyro and accelerometer | — |
-| Sony DualSense (PS5) | Axes, buttons, touchpad (2-finger), gyro, accelerometer | 10 adaptive trigger effect types, rumble, LED control — USB & Bluetooth |
+| Nintendo Joy-Con (L/R pair) | Axes, buttons, independent L & R gyro and accelerometer | - |
+| Sony DualSense (PS5) | Axes, buttons, touchpad (2-finger), gyro, accelerometer | 10 adaptive trigger effect types, rumble, LED control - USB & Bluetooth |
+| Wii Remote / Remote Plus, Balance Board | Buttons, accelerometer, 4-point IR camera, Nunchuk & Classic Controller extension inputs, Balance Board per-sensor and total weight with center of gravity, battery | Rumble (device test panel only, not yet dispatched over OSC/WebSocket) |
 | Xbox One / Series X\|S | Axes, buttons | Rumble + independent impulse trigger motors |
 | Steering Wheel | Axes, buttons | Constant force, periodic effects, condition effects (Spring / Damper / Inertia / Friction) |
 | Flight Stick / Throttle | Axes, buttons | Constant force, periodic, condition effects applied on both pitch and roll axes |
 
 ### Transport Protocols
 
-- **OSC (Open Sound Control)** — UDP-based, low-latency, widely supported in VR applications such as VRChat, Resonite, and ChilloutVR.
-- **WebSocket** — JSON-based, works in browser environments and game engines with WebSocket support.
+- **OSC (Open Sound Control)** - UDP-based, low-latency, widely supported in VR applications such as VRChat, Resonite, and ChilloutVR.
+- **WebSocket** - JSON-based, works in browser environments and game engines with WebSocket support.
 
 ### Key Features
 
-- **Gyro, Accelerometer & Touchpad Mapping** — gyroscope rates, accelerometer values, touchpad position/pressure, and capacitive-touch inputs are fully mappable output fields, just like regular axes. Split L/R sensors on Joy-Con and Steam Controller are independently addressable.
-- **Battery Level Output** — device battery percentage and charging state are available as mappable analog/digital sources, including separate Left Joy-Con battery for split pairs.
-- **Fully configurable Protocol System** — define exactly which fields to send, with custom OSC paths and WebSocket keys, via the built-in Protocol Editor.
-- **Per-profile Input Mapping** — save multiple named profiles, each with independent axis and button mappings, server settings, and protocol selections.
-- **Device Visibility** — hide a physical controller from all other applications while InputBridge continues to read it (HidHide on Windows, evdev grab on Linux, IOKit on macOS).
-- **Virtual Devices** — create simulated joysticks to test protocols without real hardware.
-- **Undo / Redo** — 50-step undo history for all protocol editing operations.
-- **Backup Manager** — automatic timestamped backups before every destructive operation.
-- **Debug Log** — built-in SDL log viewer with level filtering and auto-scroll, accessible from the sidebar.
-- **Built-in themes** — VRChat, Resonite, Cyberpunk 2077, and custom JSON themes.
+- **Gyro, Accelerometer & Touchpad Mapping** - gyroscope rates, accelerometer values, touchpad position/pressure, and capacitive-touch inputs are fully mappable output fields, just like regular axes. Split L/R sensors on Joy-Con and Steam Controller are independently addressable.
+- **Battery Level Output** - device battery percentage and charging state are available as mappable analog/digital sources, including separate Left Joy-Con battery for split pairs.
+- **Wii Remote & Balance Board Support** - talks to Wii Remotes, Wii Remote Plus, Nunchuk, Classic Controller, and Balance Boards over raw HID instead of SDL's limited built-in Wii driver, exposing IR camera data, extension controller inputs, and full Balance Board weight sensing as regular mappable inputs. See [User Interface → Wii Remote & Balance Board](User-Interface#wii-remote--balance-board) for setup details.
+- **Fully configurable Protocol System** - define exactly which fields to send, with custom OSC paths and WebSocket keys, via the built-in Protocol Editor.
+- **Per-profile Input Mapping** - save multiple named profiles, each with independent axis and button mappings, server settings, and protocol selections.
+- **Device Visibility** - hide a physical controller from all other applications while InputBridge continues to read it (HidHide on Windows, evdev grab on Linux, IOKit on macOS).
+- **Virtual Devices** - create simulated joysticks to test protocols without real hardware.
+- **Undo / Redo** - 50-step undo history for all protocol editing operations.
+- **Backup Manager** - automatic timestamped backups before every destructive operation.
+- **Debug Log** - built-in SDL log viewer with level filtering and auto-scroll, accessible from the sidebar.
+- **Built-in themes** - VRChat, Resonite, Cyberpunk 2077, and custom JSON themes.
 
 ---
 

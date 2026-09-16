@@ -2,7 +2,7 @@
 
 Each device in the Devices section has a **"Hide from other applications"** toggle. When enabled, InputBridge acquires exclusive control of that device so no other process on the system receives input from it, while InputBridge itself continues to read it normally.
 
-This is useful when you want a physical steering wheel or flight stick to be **exclusively** used by InputBridge — for example, to prevent a VR application or a game from also reading the controller and conflicting with InputBridge's output.
+This is useful when you want a physical steering wheel or flight stick to be **exclusively** used by InputBridge - for example, to prevent a VR application or a game from also reading the controller and conflicting with InputBridge's output.
 
 ---
 
@@ -20,7 +20,7 @@ If the required mechanism is unavailable (for example, HidHide is not installed 
 
 ---
 
-## Windows — HidHide
+## Windows - HidHide
 
 HidHide is a third-party kernel-mode driver by [Nefarius Software Solutions](https://github.com/nefarius/HidHide). It works by intercepting device access at the driver level.
 
@@ -28,7 +28,7 @@ HidHide is a third-party kernel-mode driver by [Nefarius Software Solutions](htt
 
 1. Download the latest HidHide installer from the [HidHide releases page](https://github.com/nefarius/HidHide/releases).
 2. Run the installer and reboot when prompted.
-3. Launch InputBridge — the **"Hide from other applications"** checkbox will now be available.
+3. Launch InputBridge - the **"Hide from other applications"** checkbox will now be available.
 
 InputBridge adds itself to the HidHide allow-list automatically on startup, so it always retains access to any device it hides.
 
@@ -46,7 +46,7 @@ If InputBridge exits unexpectedly (crash, force-quit) while a device is hidden, 
 
 ---
 
-## Linux — evdev Grab
+## Linux - evdev Grab
 
 On Linux, InputBridge uses `EVIOCGRAB` to take an exclusive grab on the device's evdev event node. It also opens the corresponding `/dev/input/jsN` node to prevent any access through the legacy joystick interface.
 
@@ -64,11 +64,11 @@ Alternatively, udev rules can grant per-device permissions.
 
 ### Behaviour
 
-The grab is held for as long as InputBridge is running with the device hidden. When the **"Hide from other applications"** toggle is unchecked or InputBridge exits (normally or abnormally), the kernel automatically releases the grab — there is no persistent state to clean up on Linux.
+The grab is held for as long as InputBridge is running with the device hidden. When the **"Hide from other applications"** toggle is unchecked or InputBridge exits (normally or abnormally), the kernel automatically releases the grab - there is no persistent state to clean up on Linux.
 
 ---
 
-## macOS — IOKit Seize
+## macOS - IOKit Seize
 
 On macOS, InputBridge calls `IOHIDDeviceSetValue` with `kIOHIDOptionsTypeSeizeDevice` to seize the HID device. The seize is held while the toggle is active.
 
@@ -82,7 +82,7 @@ No additional software installation is required.
 
 **Multiple devices:** Each device is hidden independently. You can hide a steering wheel while leaving a gamepad visible to other applications.
 
-**VirtualDevices are never hidden:** Virtual devices created in InputBridge are SDL virtual joysticks. They cannot be hidden because they are not backed by real hardware — they are already invisible to most applications.
+**VirtualDevices are never hidden:** Virtual devices created in InputBridge are SDL virtual joysticks. They cannot be hidden because they are not backed by real hardware - they are already invisible to most applications.
 
 **Controller combos:** If you use a button box or pedal unit that registers as a separate HID device from the wheel, you must hide each device individually.
 

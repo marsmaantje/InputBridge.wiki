@@ -253,10 +253,10 @@ A position-dependent force. On flight sticks, applies simultaneously to pitch an
 
 | Value | Name | Description |
 |---|---|---|
-| `0` | Spring | Restoring force toward centre — simulates steering self-centring |
-| `1` | Damper | Resistance proportional to velocity — slows movement |
-| `2` | Inertia | Resistance proportional to acceleration — simulates weight |
-| `3` | Friction | Constant resistance regardless of speed — simulates mechanical drag |
+| `0` | Spring | Restoring force toward centre - simulates steering self-centring |
+| `1` | Damper | Resistance proportional to velocity - slows movement |
+| `2` | Inertia | Resistance proportional to acceleration - simulates weight |
+| `3` | Friction | Constant resistance regardless of speed - simulates mechanical drag |
 
 ### Gain
 

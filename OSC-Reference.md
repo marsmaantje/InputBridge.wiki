@@ -168,7 +168,7 @@ Position-dependent force. On flight sticks the effect is applied on both pitch a
 | `2` | Inertia | Resistance proportional to acceleration |
 | `3` | Friction | Constant resistance independent of speed |
 
-**Parameter ranges:** `right_sat` / `left_sat` — 0.0–1.0 · `right_coeff` / `left_coeff` — −1.0–1.0 · `deadband` — 0.0–1.0 · `center` — −1.0–1.0
+**Parameter ranges:** `right_sat` / `left_sat` - 0.0–1.0 · `right_coeff` / `left_coeff` - −1.0–1.0 · `deadband` - 0.0–1.0 · `center` - −1.0–1.0
 
 ```
 # Spring, slot 0, full saturation, moderate coefficients, 10% deadband, infinite
@@ -195,7 +195,7 @@ Sets the overall haptic output gain for a device (0–100). A gain of `100` is f
 
 ## Subchannel Paths (Slot-in-Path)
 
-Some OSC hosts — notably **Resonite** — allow only one message per frame to a given OSC address. If you need to address multiple independent effect slots (e.g. slot 0 and slot 1 for a rumble), the standard paths would collide and only the last one per frame would be processed.
+Some OSC hosts - notably **Resonite** - allow only one message per frame to a given OSC address. If you need to address multiple independent effect slots (e.g. slot 0 and slot 1 for a rumble), the standard paths would collide and only the last one per frame would be processed.
 
 **Subchannel paths** solve this by encoding the slot in the path itself rather than as an argument:
 
@@ -222,11 +222,11 @@ Some OSC hosts — notably **Resonite** — allow only one message per frame to 
 ### Comparison
 
 ```
-# Standard — only one message per path per Resonite frame:
+# Standard - only one message per path per Resonite frame:
 /haptic/rumble  [1, 0, 0.8, 0.4, 500]   ← slot 0  ✓
 /haptic/rumble  [1, 1, 0.2, 0.1, 250]   ← slot 1  ✗ dropped (same path)
 
-# Subchannel — unique path per slot, both delivered:
+# Subchannel - unique path per slot, both delivered:
 /haptic/rumble/0  [1, 0.8, 0.4, 500]    ← slot 0  ✓
 /haptic/rumble/1  [1, 0.2, 0.1, 250]    ← slot 1  ✓
 ```
