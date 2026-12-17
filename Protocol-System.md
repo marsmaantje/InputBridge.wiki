@@ -91,6 +91,12 @@ Changes are saved automatically.
 
 ---
 
+## Categories and Ordering
+
+Categories can be created, renamed, merged and deleted; deleting one moves its fields to a category you choose. Use the arrows or **A-Z** to order fields, and **Category up** / **Category down** for categories. Every field, shipped ones included, can be edited and reset to its default.
+
+---
+
 ## Toolbar Actions
 
 | Button | Action |
@@ -260,9 +266,7 @@ You can also drag and drop a `.json` file directly onto the Protocol Editor wind
 
 ## Undo / Redo
 
-The Protocol Editor maintains a 50-step undo history. Undo and redo buttons appear in the toolbar and show a tooltip describing the next operation to be undone or redone.
-
-Undo is available for: enabling/disabling fields, editing OSC paths and WS keys, renaming categories, deleting fields, merging categories, and creating/deleting protocols.
+Undo with `Ctrl+Z`, redo with `Ctrl+Y` or `Ctrl+Shift+Z` (`Cmd` on macOS), or use the **Undo** and **Redo** buttons. 50 steps are kept. This covers edits in the Protocol Editor. Templates, presets and backups have no undo.
 
 ---
 

@@ -19,13 +19,27 @@ All profiles are saved as JSON files in a `mappings/` folder (on Linux, in the X
 
 ### Profile Management
 
+Profiles are managed on the **Profiles** page.
+
 | Action | How |
 |---|---|
-| Create | Click **+ New** in the profile bar |
-| Duplicate | Click **Duplicate** - creates a copy you can rename |
-| Rename | Click **Rename**, type the new name, press Enter |
-| Delete | Click **Delete** and confirm - removes the profile file |
-| Switch | Select from the dropdown |
+| Create | Type a name and click **Create New** |
+| Rename | Type the new name and click **Rename** |
+| Delete | Click **Delete** |
+| Import / Export | **Import...** and **Export...** move a whole profile as one file |
+| Switch | Select from the **Active Profile** dropdown |
+
+### Sharing and Portable Profiles
+
+**Make portable** (used when exporting) lets a profile use another device of the same model, or as a last step of the same family (PS4, PS5, Xbox, Switch). **Auto-map to compatible devices** turns the same fallback on for one profile without exporting it.
+
+After importing, open **Devices in this profile** to see how each device was matched. A device that is **not found** can be connected, or its bindings moved with **Re-point...**, which shows a preview first. Button and axis numbers are used as saved, so check a few after a match by model or family.
+
+### Undo and Redo
+
+Undo with `Ctrl+Z`, redo with `Ctrl+Y` or `Ctrl+Shift+Z` (`Cmd` on macOS), or use the **Undo** and **Redo** buttons. 50 steps are kept. This works for mappings, haptic targets and protocol selection. Creating, renaming, deleting and importing profiles cannot be undone.
+
+Profiles saved by 0.14.0 open in 0.13.0, but saving them there drops constant outputs and the portable settings.
 
 ---
 
@@ -166,23 +180,15 @@ For a connected Joy-Con **pair**, a separate **Battery Level L** channel reports
 
 ---
 
-## Output Preview
+## Constant Outputs
 
-The **Output Preview** panel at the bottom of the Input page shows a real-time readout of what is actually being sent:
+**Add Constant** sends a fixed number or 0/1 value for a field that has no device input. Tick **System** to send a live flag instead (server running, or client seen). A constant is the field's base value: real input overrides it, and it returns when the input is released.
 
-```
-Active Definition: My Racing Setup
+---
 
-[OSC Output]
-  /input/steering   -0.2314
-  /input/throttle    0.7812
-  /sensor/gyro/x    -0.0421
-  /battery/level     0.8700
-```
+## Checking What Is Sent
 
-**Only fields that have a device input assigned appear here.** Fields that exist in the protocol but have no axis or button mapped to them are excluded from both the preview and the actual network traffic.
-
-If no fields are mapped, the preview shows `(No mapped fields - assign device inputs on this page)`.
+Open the **Diagnostics** page. Its tabs show OSC and WebSocket traffic in each direction.
 
 ---
 

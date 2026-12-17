@@ -95,6 +95,12 @@ By default both servers use `127.0.0.1` (localhost). To send to another device o
 
 ---
 
+## Tray Switches
+
+With a tray option enabled in Settings, the tray menu can start and stop the OSC and WebSocket servers separately, also while the window is hidden.
+
+---
+
 ## Server Settings Per Profile
 
 The OSC and WebSocket server settings (host, ports, enable flags, and protocol selections) are stored **per mapping profile**. Switching profiles in the Input section applies those settings to the servers immediately. This lets different profiles point at different applications or use completely different ports.

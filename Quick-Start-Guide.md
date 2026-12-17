@@ -63,13 +63,13 @@ This creates a ready-made protocol with all common fields pre-configured for tha
 Now tell InputBridge which physical axis corresponds to each protocol field.
 
 1. Click **Input** in the left sidebar.
-2. If no profile exists, click **+ New Profile** and give it a name.
+2. If no profile exists, open the **Profiles** page, type a name and click **Create New**.
 3. Select your new profile from the dropdown.
 4. In the **Protocol** dropdown at the top, select the output protocol you just created (e.g. `My Racing Setup`).
-5. For each field you enabled (Steering, Throttle, Brake, etc.) click the **...** button or the empty binding cell next to it and move the physical axis on your controller. InputBridge will detect the largest axis movement and assign it automatically.
+5. For each field you enabled (Steering, Throttle, Brake, etc.) click the **Bind** button next to it and move the physical axis on your controller. InputBridge will detect the largest axis movement and assign it automatically.
 6. Repeat for any button mappings you want.
 
-> The **Output Preview** panel at the bottom of the Input page shows a live readout of every mapped value being sent. Only fields with a device assignment show up here - unmapped fields are silently skipped.
+> The **Diagnostics** page shows what is being sent. Only fields with a device assignment or a constant are sent.
 
 ---
 
@@ -90,7 +90,7 @@ The status indicator turns green and the log area shows `OSC server started. Sen
 
 Move your controller axes. In the Network log you will see `Recv:` lines as incoming OSC messages are echoed (if another application is sending back), or you can use a tool like [OSCDataMonitor](https://www.kasperkamperman.com/blog/processing-code/osc-datamonitor/) or [Protokol](https://hexler.net/protokol) on the receiving end to watch the outgoing messages arrive.
 
-Alternatively, stay on the **Input** page - the **Output Preview** panel updates in real time showing the current value of each mapped field alongside its OSC path.
+Alternatively, open the **Diagnostics** page to watch the outgoing messages in real time.
 
 ---
 

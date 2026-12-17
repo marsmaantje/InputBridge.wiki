@@ -9,6 +9,8 @@ InputBridge's OSC server operates on two UDP ports simultaneously:
 
 All type tags use liblo notation: `i` = int32, `f` = float32. For duration arguments, send `-1` to play indefinitely (`SDL_HAPTIC_INFINITY`).
 
+The complete haptic command list, with argument names, is in [Haptic Reference](https://github.com/marsmaantje/InputBridge/blob/main/docs/Haptic_Reference.md).
+
 ---
 
 ## Outgoing Messages (InputBridge → Remote App)

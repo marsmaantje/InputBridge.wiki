@@ -4,6 +4,8 @@ InputBridge's WebSocket server accepts standard WebSocket connections on port `4
 
 **Default URL:** `ws://127.0.0.1:4269`
 
+The complete haptic command list, with argument names, is in [Haptic Reference](https://github.com/marsmaantje/InputBridge/blob/main/docs/Haptic_Reference.md).
+
 ---
 
 ## Outgoing Data (InputBridge → Client)

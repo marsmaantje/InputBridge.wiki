@@ -49,7 +49,11 @@ InputBridge is a cross-platform input device bridge that reads joystick, gamepad
 - **Per-profile Input Mapping** - save multiple named profiles, each with independent axis and button mappings, server settings, and protocol selections.
 - **Device Visibility** - hide a physical controller from all other applications while InputBridge continues to read it (HidHide on Windows, evdev grab on Linux, IOKit on macOS).
 - **Virtual Devices** - create simulated joysticks to test protocols without real hardware.
-- **Undo / Redo** - 50-step undo history for all protocol editing operations.
+- **Undo / Redo** - 50 steps for mapping profiles and protocol editing.
+- **Portable Profiles** - share a mapping and re-point it to other controllers.
+- **Constant Outputs** - send fixed values or live connection flags.
+- **Diagnostics** - live OSC and WebSocket traffic.
+- **System Tray** - close to tray, with server switches.
 - **Backup Manager** - automatic timestamped backups before every destructive operation.
 - **Debug Log** - built-in SDL log viewer with level filtering and auto-scroll, accessible from the sidebar.
 - **Built-in themes** - VRChat, Resonite, Cyberpunk 2077, and custom JSON themes.

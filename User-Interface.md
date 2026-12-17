@@ -87,14 +87,9 @@ The **Input** section is where you map physical controller axes, buttons, and se
 
 ### Profile Bar
 
-The top of the Input section shows the currently active profile. Use the dropdown to switch profiles. Buttons next to the dropdown allow:
+The **Active Profile** dropdown at the top of the window switches profiles. Creating, renaming, deleting, importing and exporting are on the **Profiles** page. See [Input Mapping](Input-Mapping#profile-management).
 
-- **+ New** - create a new empty profile
-- **Duplicate** - copy the current profile under a new name
-- **Rename** - rename the current profile
-- **Delete** - permanently remove the profile and its saved file
-
-Profiles are saved as JSON files in a `mappings/` folder (on Linux, in the XDG config directory). The last-used profile is restored automatically on launch.
+Profiles are saved as JSON files in a `mappings/` folder (on Linux, in the XDG data directory). The last-used profile is restored on launch.
 
 ### Protocol Selection
 
@@ -130,9 +125,9 @@ Click the **Source** cell and move a physical axis or sensor to assign it. For s
 | **Set On** | Rising edge sets the field to `true` |
 | **Set Off** | Rising edge sets the field to `false` |
 
-### Output Preview
+### Diagnostics
 
-A live text readout at the bottom of the Input section shows every currently-mapped field alongside its current value and OSC path. Only fields that have a device input assigned are shown - unmapped fields are excluded from both the preview and the actual network output.
+The **Diagnostics** page shows live OSC and WebSocket traffic, with a tab for each transport and direction. Filter it, pause it, or copy and save the capture.
 
 ### UI Control Toggle
 
@@ -142,7 +137,7 @@ A control toggle at the top of the Input section lets you switch the displayed m
 
 ## Output
 
-The **Output** section controls the OutputMapper, which handles dispatching haptic commands received from the network to the appropriate physical device. It shows the active haptic targets and lets you associate protocol haptic fields with specific devices.
+The **Output** section controls the OutputMapper, which handles dispatching haptic commands received from the network to the appropriate physical device. It shows the active haptic targets and lets you associate protocol haptic fields with specific devices. A saved device that is not connected shows as `Not found`. The page also holds a haptic command reference.
 
 ---
 
@@ -214,6 +209,10 @@ The **Settings** section controls application-wide preferences.
 | **Dynamic Rate** | Only send data on change (more efficient for slow-moving inputs) |
 | **Battery LED** | Use the gamepad's RGB LED to indicate battery level |
 | **Theme** | Select a built-in or custom colour theme |
+| **Close to tray** | The close button hides the window to the system tray |
+| **Start minimized** | Start hidden in the tray |
+
+The tray menu has Show/Hide, switches for the OSC and WebSocket servers, a status line and Quit. GNOME needs the AppIndicator extension.
 
 ### Themes
 
