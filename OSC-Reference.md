@@ -64,8 +64,8 @@ When a protocol includes sensor fields, they are sent on the paths configured in
 
 | Field ID | Default OSC Path | Type | Description |
 |---|---|---|---|
-| `sensor_touch_x` | `/sensor/touch/x` | `f` | Primary finger X, centered (−1…1; 0 = no finger) |
-| `sensor_touch_y` | `/sensor/touch/y` | `f` | Primary finger Y, centered (−1…1; 0 = no finger) |
+| `sensor_touch_x` | `/sensor/touch/x` | `f` | Primary finger X, centered (−1…1, 0 = no finger) |
+| `sensor_touch_y` | `/sensor/touch/y` | `f` | Primary finger Y, centered (−1…1, 0 = no finger) |
 | `sensor_touch_p` | `/sensor/touch/pressure` | `f` | Primary finger pressure (0…1) |
 | `sensor_touch2_x` | `/sensor/touch2/x` | `f` | Second finger X (or Steam left pad) |
 | `sensor_touch2_y` | `/sensor/touch2/y` | `f` | Second finger Y |
@@ -89,7 +89,13 @@ Battery fields are mappable protocol output fields (not automatically broadcast)
 
 ## Incoming Messages (Remote App → InputBridge)
 
-InputBridge listens on the receive port for haptic commands. Two sets of paths are supported: the longer `/inputbridge/haptics/*` paths and shorter `/haptic/*` aliases. Both are always active regardless of protocol selection.
+InputBridge listens on the receive port for haptic commands. The paths below are the **defaults**, each one can be changed per field in the [Protocol Editor](Protocol-System). The same list, with the exact type strings, is in the app on the **Output** page under **Command reference**, which also has a **Copy** button for an example message. The repository file `docs/Haptic_Reference.md` is generated from the same table.
+
+**Device id.** The first argument of every command is a **virtual device id**, not an SDL id. It is the number of a haptic target set up on the **Output** page, and one id can point at several devices. A message for an id with no target does nothing, Diagnostics shows it as inactive.
+
+**Which paths are active.** With no Input protocol selected, every default path below is active. With an Input protocol selected, a field listed in it uses that protocol's path and is active only when ticked, a field the protocol does not list keeps its default path. A path must arrive with the exact type string shown (OSC type tags such as `iiffi`), the same path with another layout is not delivered to the effect. The subchannel paths further down are always active.
+
+Use **Diagnostics → OSC receive** to see what arrives and whether InputBridge counts it as active (green), known but inactive (orange) or unknown (red).
 
 ---
 
@@ -99,7 +105,6 @@ Triggers low- and high-frequency motor vibration on gamepads and rumble-capable 
 
 | Path | Types | Arguments |
 |---|---|---|
-| `/inputbridge/haptics/rumble` | `iiffi` | deviceId, slot, low_freq (0.0–1.0), high_freq (0.0–1.0), duration_ms |
 | `/haptic/rumble` | `iiffi` | deviceId, slot, low_freq (0.0–1.0), high_freq (0.0–1.0), duration_ms |
 
 ```
@@ -115,7 +120,6 @@ Applies a steady directional force on steering wheels and flight sticks.
 
 | Path | Types | Arguments |
 |---|---|---|
-| `/inputbridge/haptics/force` | `iifi` | deviceId, slot, strength (−1.0–1.0), duration_ms |
 | `/haptic/constant` | `iifi` | deviceId, slot, strength (−1.0–1.0), duration_ms |
 
 ```
@@ -131,24 +135,26 @@ Applies a repeating waveform effect (engine vibration, road texture, rumble stri
 
 | Path | Types | Arguments |
 |---|---|---|
-| `/inputbridge/haptics/periodic` | `iiififfii` | deviceId, slot, wave_type, strength (0.0–1.0), period (ms), magnitude (0.0–1.0), offset (−1.0–1.0), phase (0–36000), duration_ms |
-| `/haptic/periodic` | `iiififfii` | *(same)* |
+| `/haptic/periodic` | `iiififfii` | deviceId, slot, wave_type, strength (0.0–1.0), period (ms), magnitude (0.0–1.0), offset (−1.0–1.0), phase (0–36000), duration_ms |
 
 **Wave Types:**
 
 | Value | Name | Description |
 |---|---|---|
 | `0` | Sine *(default)* | Smooth sinusoidal oscillation |
-| `1` | Triangle | Linear ramp up, linear ramp down |
-| `2` | Sawtooth Up | Gradual rise, instant drop |
-| `3` | Sawtooth Down | Instant rise, gradual drop |
+| `1` | Square | Instant switch between high and low |
+| `2` | Triangle | Linear ramp up, linear ramp down |
+| `3` | Sawtooth Up | Gradual rise, instant drop |
+| `4` | Sawtooth Down | Instant rise, gradual drop |
+
+A value outside `0`–`4` is treated as Sine.
 
 ```
 # Triangle wave, slot 0, period=150 ms, 2 seconds
-/haptic/periodic  i:1 i:0 i:1 f:1.0 i:150 f:0.5 f:0.0 i:0 i:2000
+/haptic/periodic  i:1 i:0 i:2 f:1.0 i:150 f:0.5 f:0.0 i:0 i:2000
 ```
 
-> **Legacy format:** The 8-argument form `iiififfii` (without `wave_type`) is accepted for backward compatibility and defaults to Sine.
+> **Legacy format:** The 8-argument form `iififfii` (the same message without `wave_type`) is still accepted and always plays a Sine wave.
 
 ---
 
@@ -158,8 +164,7 @@ Position-dependent force. On flight sticks the effect is applied on both pitch a
 
 | Path | Types | Arguments |
 |---|---|---|
-| `/inputbridge/haptics/condition` | `iiiffffffi` | deviceId, slot, condition_type, right_sat, left_sat, right_coeff, left_coeff, deadband, center, duration_ms |
-| `/haptic/condition` | `iiiffffffi` | *(same)* |
+| `/haptic/condition` | `iiiffffffi` | deviceId, slot, condition_type, right_sat, left_sat, right_coeff, left_coeff, deadband, center, duration_ms |
 
 **Condition Types:**
 
@@ -181,11 +186,10 @@ Position-dependent force. On flight sticks the effect is applied on both pitch a
 
 ### Global Gain
 
-Sets the overall haptic output gain for a device (0–100). A gain of `100` is full strength; `0` silences all effects.
+Sets the overall haptic output gain for a device (0–100). A gain of `100` is full strength, `0` silences all effects.
 
 | Path | Types | Arguments |
 |---|---|---|
-| `/inputbridge/haptics/gain` | `ii` | deviceId, gain (0–100) |
 | `/haptic/gain` | `ii` | deviceId, gain (0–100) |
 
 ```
@@ -199,25 +203,16 @@ Sets the overall haptic output gain for a device (0–100). A gain of `100` is f
 
 Some OSC hosts - notably **Resonite** - allow only one message per frame to a given OSC address. If you need to address multiple independent effect slots (e.g. slot 0 and slot 1 for a rumble), the standard paths would collide and only the last one per frame would be processed.
 
-**Subchannel paths** solve this by encoding the slot in the path itself rather than as an argument:
-
-### Short Subchannel Paths
+**Subchannel paths** solve this by giving every slot its own path. The message itself is the same as for the fixed path: **the slot stays in the arguments and is the one that is used.** The slot in the path only makes the address different, so a host that drops repeated messages to one address still delivers both.
 
 | Path | Types | Arguments |
 |---|---|---|
-| `/haptic/rumble/<slot>` | `iffi` | deviceId, low_freq, high_freq, duration_ms |
-| `/haptic/constant/<slot>` | `ifi` | deviceId, strength, duration_ms |
-| `/haptic/periodic/<slot>` | `iififfii` | deviceId, wave_type, strength, period, magnitude, offset, phase, duration_ms |
-| `/haptic/condition/<slot>` | `iiffffffi` | deviceId, condition_type, right_sat, left_sat, right_coeff, left_coeff, deadband, center, duration_ms |
+| `/haptic/rumble/<slot>` | `iiffi` | deviceId, slot, low_freq, high_freq, duration_ms |
+| `/haptic/constant/<slot>` | `iifi` | deviceId, slot, strength, duration_ms |
+| `/haptic/periodic/<slot>` | `iiififfii` | deviceId, slot, wave_type, strength, period, magnitude, offset, phase, duration_ms |
+| `/haptic/condition/<slot>` | `iiiffffffi` | deviceId, slot, condition_type, right_sat, left_sat, right_coeff, left_coeff, deadband, center, duration_ms |
 
-### Long Subchannel Paths
-
-| Path | Types | Arguments |
-|---|---|---|
-| `/inputbridge/haptics/rumble/<slot>` | `iffi` | deviceId, low_freq, high_freq, duration_ms |
-| `/inputbridge/haptics/force/<slot>` | `ifi` | deviceId, strength, duration_ms |
-| `/inputbridge/haptics/periodic/<slot>` | `iififfii` | deviceId, wave_type, strength, period, magnitude, offset, phase, duration_ms |
-| `/inputbridge/haptics/condition/<slot>` | `iiffffffi` | deviceId, condition_type, right_sat, left_sat, right_coeff, left_coeff, deadband, center, duration_ms |
+`<slot>` is a non-negative whole number. Use the same number in the path and in the slot argument, if they differ, the argument wins. The legacy periodic layout without `wave_type` also works on `/haptic/periodic/<slot>`. The subchannel paths are fixed and do not change when you rename the fixed path in a protocol.
 
 > `gain` has no subchannel variant because it is device-wide and has no slot dimension.
 
@@ -229,8 +224,8 @@ Some OSC hosts - notably **Resonite** - allow only one message per frame to a gi
 /haptic/rumble  [1, 1, 0.2, 0.1, 250]   ← slot 1  ✗ dropped (same path)
 
 # Subchannel - unique path per slot, both delivered:
-/haptic/rumble/0  [1, 0.8, 0.4, 500]    ← slot 0  ✓
-/haptic/rumble/1  [1, 0.2, 0.1, 250]    ← slot 1  ✓
+/haptic/rumble/0  [1, 0, 0.8, 0.4, 500] ← slot 0  ✓
+/haptic/rumble/1  [1, 1, 0.2, 0.1, 250] ← slot 1  ✓
 ```
 
 ---

@@ -13,7 +13,7 @@ The hiding mechanism differs per platform and uses the best available system API
 | Platform | Mechanism | Notes |
 |---|---|---|
 | **Windows** | [HidHide](https://github.com/nefarius/HidHide) kernel-mode filter driver | Must be installed separately before use |
-| **Linux** | `EVIOCGRAB` exclusive evdev grab | Grabs both `eventN` and `jsN` device nodes; no extra packages required |
+| **Linux** | `EVIOCGRAB` exclusive evdev grab | Grabs both `eventN` and `jsN` device nodes, no extra packages required |
 | **macOS** | `IOHIDOptionsTypeSeizeDevice` (IOKit) | Available on all modern macOS versions |
 
 If the required mechanism is unavailable (for example, HidHide is not installed on Windows), the **"Hide from other applications"** checkbox is shown greyed out with an explanatory message.

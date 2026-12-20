@@ -37,6 +37,7 @@ git submodule update --init --recursive
 | `ENABLE_WEBSOCKETS` | `ON` | Include the WebSocket server (uWebSockets) |
 | `ENABLE_OSC` | `ON` | Include the OSC server (liblo) |
 | `BUILD_TESTS` | `OFF` | Build the Google Test suite |
+| `ENABLE_COVERAGE` | `OFF` | Instrument the tests for code coverage (GCC or Clang, needs `BUILD_TESTS`) |
 | `SDL_SHARED` | platform default | Build SDL3 as a shared library |
 | `SDL_STATIC` | platform default | Build SDL3 as a static library |
 
@@ -109,9 +110,11 @@ DESTDIR=AppDir cmake --build build --target install
 wget https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
 chmod +x linuxdeploy-x86_64.AppImage
 APPIMAGE_EXTRACT_AND_RUN=1 STRIP=/bin/true ./linuxdeploy-x86_64.AppImage \
-  --appdir build/AppDir --output appimage \
-  --icon-file build/org.inputbridge.InputBridge.svg \
-  --desktop-file build/org.inputbridge.InputBridge.desktop
+  --appdir build/AppDir \
+  --executable build/AppDir/usr/bin/InputBridge \
+  --icon-file resources/icons/inputbridge.svg \
+  --desktop-file resources/org.inputbridge.InputBridge.desktop \
+  --output appimage
 ```
 
 ### Flatpak
@@ -198,6 +201,20 @@ The `.zip` archive in `build/` contains the macOS application bundle.
 
 ---
 
+## ARM64
+
+CI builds arm64 on native runners, so no cross-compiling is involved:
+
+| Platform | Runner | Notes |
+|---|---|---|
+| Linux (tarballs, AppImage, Flatpak, Fedora) | `ubuntu-24.04-arm` | The AppImage step uses the `aarch64` linuxdeploy instead of `linuxdeploy-x86_64.AppImage` |
+| Windows | `windows-11-arm` | Needs arm64 OpenSSL (vcpkg `openssl:arm64-windows`), the DLLs are named `-arm64` instead of `-x64` |
+| macOS | `macos-15` | Apple Silicon only, built with `-DCMAKE_OSX_ARCHITECTURES=arm64` |
+
+Arch Linux is x86_64 only, because there is no official arm64 Arch image. The unit tests also run on `ubuntu-24.04-arm`. On your own arm64 machine the normal build steps for your platform apply, and the AppImage command above needs `linuxdeploy-aarch64.AppImage`.
+
+---
+
 ## Running the Tests
 
 The test suite uses Google Test and is built when `BUILD_TESTS=ON`.
@@ -210,12 +227,32 @@ cd build && ctest --output-on-failure --output-junit test-results.xml
 
 Tests cover: OSC subchannel path parsing, haptic parser, DualSense trigger effects, preferences persistence, protocol data validation, protocol validator, undo/redo, result type, and backup manager.
 
-On Linux, add `-DCMAKE_CXX_FLAGS=--coverage -DCMAKE_C_FLAGS=--coverage` to the CMake configure step to enable code coverage. Generate the report after running tests:
+### Code coverage
+
+Coverage works with GCC and Clang and uses [gcovr](https://gcovr.com) (version 6 or newer). Install it with `pipx install gcovr` or your distro's package. A plain `pip install` fails on distributions that mark Python as externally managed, such as Arch and recent Debian and Ubuntu. Only the test targets are instrumented, so SDL and the other libraries under `lib/` are not.
 
 ```bash
-lcov --capture --ignore-errors mismatch --rc geninfo_unexecuted_blocks=1 \
-  --directory build --output-file coverage.info
-lcov --remove coverage.info '/usr/*' '*/tests/*' '*/lib/*' \
-  --output-file coverage.info
-genhtml coverage.info --output-directory coverage-report
+cmake -B build -G Ninja -DBUILD_TESTS=ON -DENABLE_COVERAGE=ON -DCMAKE_BUILD_TYPE=Debug
+cmake --build build
+cmake --build build --target coverage
 ```
+
+The `coverage` target runs `ctest` and then gcovr. If the tests already ran, `--target coverage-report` only writes the reports. Both write to `build/coverage/`:
+
+| File | Use |
+|---|---|
+| `html/index.html` | Browsable report |
+| `sonarqube.xml` | SonarQube generic coverage format (`sonar.coverageReportPaths`) |
+| `cobertura.xml` | Cobertura format, read by sonar-cxx (`sonar.cxx.coverage.reportPaths`) |
+
+Only files under `src/` are counted. Paths in the reports are relative to the repository root.
+
+**VS Code:** run the task **Coverage: run tests and write reports** (Terminal > Run Task). It configures and builds in a separate `build-cov` directory, so your normal build is untouched, and writes the reports to `build-cov/coverage/`. **Coverage: open HTML report** opens `html/index.html`. With the recommended Coverage Gutters extension installed, use its Watch command to show covered lines in the editor.
+
+**GitHub Actions:** the `run-tests` job runs the tests with coverage on every pull request, on every push to `main` or `master`, and on a manual run with `run_tests` set to `yes` or `only`. The Linux x64 run uploads `build/coverage` as the `coverage-report` artifact. Tag pushes build the release and do not run the tests.
+
+Only files that the tests compile are in the report, which is a subset of `src/`.
+
+### SonarQube
+
+`sonar-project.properties` in the repository root is set up for a local SonarQube with the sonar-cxx plugin and reads `build/coverage/cobertura.xml`. After generating the reports, run `sonar-scanner` from the repository root. If you do not use sonar-cxx, comment out the `sonar.cxx.coverage.reportPaths` line and enable `sonar.coverageReportPaths=build/coverage/sonarqube.xml` instead. Use one of the two, not both.

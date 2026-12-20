@@ -12,10 +12,14 @@ Download the latest build for your platform from the [Releases](../../releases) 
 
 | Platform | File |
 |---|---|
-| Windows | `InputBridge-Windows.zip` - extract and run `InputBridge.exe` |
-| Linux (AppImage) | `InputBridge-Ubuntu.AppImage` - `chmod +x` then run |
-| Linux (Flatpak) | `InputBridge-Ubuntu.flatpak` - install with `flatpak install` |
-| macOS | `InputBridge-macOS.zip` - extract and run `InputBridge` |
+| Windows | `InputBridge-Windows-<version>.zip` - extract and run `InputBridge.exe` |
+| Windows on ARM | `InputBridge-Windows-arm64-<version>.zip` |
+| Linux (AppImage) | `InputBridge-<version>.AppImage` - `chmod +x` then run |
+| Linux (Flatpak) | `InputBridge-<version>.flatpak` - install with `flatpak install` |
+| Linux (tarball) | `InputBridge-Ubuntu-<version>.tar.gz`, `InputBridge-Fedora-<version>.tar.gz` or `InputBridge-Arch-<version>.tar.gz` |
+| macOS (Apple Silicon) | `InputBridge-macOS-<version>.zip` - extract and run `InputBridge` |
+
+On Linux arm64 (Raspberry Pi, ARM laptops, handhelds) use the same names with `-arm64` added: `InputBridge-<version>-arm64.AppImage`, `InputBridge-<version>-arm64.flatpak`, and `InputBridge-Ubuntu-arm64-<version>.tar.gz` or `InputBridge-Fedora-arm64-<version>.tar.gz`. There is no Arch arm64 build.
 
 No installer is needed. InputBridge is portable and stores all its data (profiles, protocols, preferences) in folders next to the executable.
 
@@ -44,7 +48,7 @@ A **Protocol** defines which data fields get sent and what OSC paths or WebSocke
 1. Click **Protocols** in the left sidebar.
 2. Click **+ New Protocol**.
 3. Give it a name (e.g. `My Racing Setup`), set **Transport** to `OSC`, and **Direction** to `Output`.
-4. In the **Preset** dropdown, choose one if available, or leave it as `None` and click **Create**.
+4. In the **Template** dropdown, choose one if available, or leave it as `None` and click **Create**.
 5. In the editor panel on the right, tick the fields you want to send - for a steering wheel, that is typically **Steering / Yaw**, **Throttle**, and **Brake** under the **Analog Axes** category.
 6. The protocol is saved automatically.
 
@@ -54,7 +58,7 @@ A **Protocol** defines which data fields get sent and what OSC paths or WebSocke
 2. Navigate to the `protocols/templates/` folder next to the executable.
 3. Select a template such as `MPV_OSC_Car.json` and click **Import**.
 
-This creates a ready-made protocol with all common fields pre-configured for that use case.
+This creates a ready-made protocol with all common fields pre-configured for that use case. Templates ship for MPV (car, helicopter, airplane), BackAlleyRacing (WebSocket) and Resonite (gamepad).
 
 ---
 

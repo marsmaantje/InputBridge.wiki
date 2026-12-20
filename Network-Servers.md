@@ -16,7 +16,7 @@ OSC (Open Sound Control) uses UDP packets. It is the lowest-latency option and i
 | **Send Port** | `9066` | UDP port for outgoing messages. The remote application must listen on this port. |
 | **Receive Port** | `9068` | UDP port InputBridge listens on for incoming haptic commands. |
 | **Output Protocol** | *(none)* | The protocol definition that determines which fields are sent and their OSC paths. |
-| **Input Protocol** | *(none)* | The protocol definition used to match incoming OSC paths to haptic handlers. If empty, built-in paths (`/inputbridge/haptics/*`, `/haptic/*`) are always active. |
+| **Input Protocol** | *(none)* | The protocol definition used to match incoming OSC paths to haptic handlers. If empty, the built-in default paths (`/haptic/*`) are always active. With a protocol selected, a field it lists uses its own path and enabled flag. |
 | **Output Enabled** | On | When off, no outgoing OSC data is sent (server still runs and can receive). |
 | **Input Enabled** | On | When off, incoming OSC messages are logged but not dispatched to haptic handlers. |
 
@@ -44,7 +44,7 @@ The OSC log shows timestamped entries for:
 
 ## WebSocket Server
 
-The WebSocket server accepts standard WebSocket connections. Clients send JSON haptic command messages; InputBridge broadcasts output data as JSON. This transport is well-suited for browser-based applications and game engines with built-in WebSocket support.
+The WebSocket server accepts standard WebSocket connections. Clients send JSON haptic command messages, InputBridge broadcasts output data as JSON. This transport is well-suited for browser-based applications and game engines with built-in WebSocket support.
 
 ### Configuration
 
@@ -98,6 +98,8 @@ By default both servers use `127.0.0.1` (localhost). To send to another device o
 ## Tray Switches
 
 With a tray option enabled in Settings, the tray menu can start and stop the OSC and WebSocket servers separately, also while the window is hidden.
+
+The tray menu closes after each click, also on these switches, so reopen it to change the second server. The switches show their state as ☑ and ☐.
 
 ---
 

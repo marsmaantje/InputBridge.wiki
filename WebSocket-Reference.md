@@ -31,7 +31,7 @@ Clients send JSON text frames to trigger haptic effects. All messages share a co
 
 | Field | Description |
 |---|---|
-| `device` | SDL Joystick Instance ID of the target device. Use `1` for the first connected device. |
+| `device` | Virtual device id of a haptic target set up on the **Output** page (not an SDL id). One id can point at several devices. |
 | `type` | Device category: `"gamepad"`, `"steering_wheel"`, or `"flight_stick"` |
 | `effect` | Effect name (see below) |
 | `params` | Effect-specific parameters object |
@@ -183,7 +183,7 @@ A steady directional force. On flight sticks, the force is applied on both pitch
 | Parameter | Type | Range | Description |
 |---|---|---|---|
 | `strength` | float | −1.0–1.0 | Force magnitude and direction |
-| `duration_ms` | int | > 0 or −1 | Duration; use `-1` for infinite |
+| `duration_ms` | int | > 0 or −1 | Duration, use `-1` for infinite |
 
 ### Periodic Effect
 
@@ -208,13 +208,13 @@ A repeating waveform effect for engine vibration, road texture, and similar sens
 
 | Parameter | Type | Range | Description |
 |---|---|---|---|
-| `wave_type` | int | 0–3 | `0`=Sine, `1`=Triangle, `2`=Sawtooth Up, `3`=Sawtooth Down |
+| `wave_type` | int | 0–4 | `0`=Sine, `1`=Square, `2`=Triangle, `3`=Sawtooth Up, `4`=Sawtooth Down. Other values play as Sine |
 | `strength` | float | 0.0–1.0 | Overall output gain |
 | `period` | int | ms | Duration of one full cycle |
 | `magnitude` | float | 0.0–1.0 | Peak amplitude of the wave |
 | `offset` | float | −1.0–1.0 | Mean value (centre point) |
 | `phase` | int | 0–36000 | Starting phase in hundredths of a degree |
-| `duration_ms` | int | > 0 or −1 | Duration; use `-1` for infinite |
+| `duration_ms` | int | > 0 or −1 | Duration, use `-1` for infinite |
 
 ### Condition Effect
 
@@ -249,7 +249,7 @@ A position-dependent force. On flight sticks, applies simultaneously to pitch an
 | `left_coeff` | float | −1.0–1.0 | Slope on the negative side |
 | `deadband` | float | 0.0–1.0 | Range around centre with no force |
 | `center` | float | −1.0–1.0 | Centre point of the effect |
-| `duration_ms` | int | > 0 or −1 | Duration; use `-1` for infinite |
+| `duration_ms` | int | > 0 or −1 | Duration, use `-1` for infinite |
 
 **Condition types:**
 
@@ -286,7 +286,7 @@ For backward compatibility, InputBridge also accepts a plain float value as a te
 0.75
 ```
 
-This is interpreted as a constant force value on device 0, converted to a strength in the range the OutputMapper expects. This format is deprecated; use the JSON structure above for all new integrations.
+This is interpreted as a constant force value on device 0, converted to a strength in the range the OutputMapper expects. This format is deprecated, use the JSON structure above for all new integrations.
 
 ---
 

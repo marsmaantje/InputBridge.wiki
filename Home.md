@@ -46,11 +46,14 @@ InputBridge is a cross-platform input device bridge that reads joystick, gamepad
 - **Battery Level Output** - device battery percentage and charging state are available as mappable analog/digital sources, including separate Left Joy-Con battery for split pairs.
 - **Wii Remote & Balance Board Support** - talks to Wii Remotes, Wii Remote Plus, Nunchuk, Classic Controller, and Balance Boards over raw HID instead of SDL's limited built-in Wii driver, exposing IR camera data, extension controller inputs, and full Balance Board weight sensing as regular mappable inputs. See [User Interface → Wii Remote & Balance Board](User-Interface#wii-remote--balance-board) for setup details.
 - **Fully configurable Protocol System** - define exactly which fields to send, with custom OSC paths and WebSocket keys, via the built-in Protocol Editor.
-- **Per-profile Input Mapping** - save multiple named profiles, each with independent axis and button mappings, server settings, and protocol selections.
+- **Per-profile Input Mapping** - save multiple named profiles, each with independent axis, button, analog-to-digital and channel-mix mappings, server settings, and protocol selections.
 - **Device Visibility** - hide a physical controller from all other applications while InputBridge continues to read it (HidHide on Windows, evdev grab on Linux, IOKit on macOS).
 - **Virtual Devices** - create simulated joysticks to test protocols without real hardware.
 - **Undo / Redo** - 50 steps for mapping profiles and protocol editing.
-- **Portable Profiles** - share a mapping and re-point it to other controllers.
+- **Portable Profiles** - share a mapping as one file, it binds to another controller of the same model or family, and **Re-point** previews every move before it is made.
+- **Input Names** - show inputs as icons, mapping names or SDL names, with the other forms in the tooltip.
+- **Editable Field Catalog** - edit any field, create and reorder categories, and reset shipped fields to their defaults.
+- **Haptic Command Reference** - every haptic path, type string and argument in the app (Output page) and in the [OSC Reference](OSC-Reference).
 - **Constant Outputs** - send fixed values or live connection flags.
 - **Diagnostics** - live OSC and WebSocket traffic.
 - **System Tray** - close to tray, with server switches.
